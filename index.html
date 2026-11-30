@@ -286,7 +286,7 @@ const STORIES = [
    pics:"nina-", cover:"nina-cover.webp", coverAlt:"Nina flies through a bright blue sky, holding the magic spoon up high. Golden sparkles swirl around her."},
   /* Pickle's First Snow. Approved Christmas story (text 18 Nov 2026, book built 30 Nov 2026). Added 30 Nov 2026, before the read-aloud is recorded (add yt then).
      Square pictures placed whole on the cream picture paper, no crop or fade (rule of 2 Nov 2026). */
-  {id:"pickle", title:"Pickle’s First Snow", occasion:"Story time", theme:"Christmas and family", minutes:5, shelf:"main", colour:"#dfe8f0", ready:true,
+  {id:"pickle", title:"Pickle’s First Snow", occasion:"Story time", theme:"Christmas and family", minutes:5, shelf:"seasonal", colour:"#dfe8f0", ready:true,
    pics:"pickle-", cover:"pickle-cover.webp", coverAlt:"Sam and Zara build a snowman and a little snow dog in a snowy garden, while Pickle the puppy bounces beside them. A snowy cottage stands behind."},
   {id:"nina-2", title:"Nina’s Tasty Trip: Volume 2", occasion:"Story time", theme:"Food and culture", shelf:"main", colour:"#f5cdb6", series:"Book 2"},
   {id:"nina-3", title:"Nina’s Tasty Trip: Volume 3", occasion:"Story time", theme:"Food and culture", shelf:"none", colour:"#f5cdb6", series:"Book 3"},
@@ -791,6 +791,8 @@ const PAGES = {
     </section>
     <section class="section-head"><h2>New on the shelf</h2><p>Short stories, chapter books, and the Nina's Tasty Trip series in order.</p></section>
     ${shelf('main')}
+    <section class="section-head"><h2>Seasonal Stories</h2><p>Cosy stories for Christmas and the changing seasons.</p></section>
+    ${shelf('seasonal')}
     <section class="section-head"><h2>Faith Stories</h2><p>Gentle stories with a Bible verse or Christian message.</p></section>
     ${shelf('faith')}
     <section class="promise" aria-label="How the stories work">
@@ -802,6 +804,8 @@ const PAGES = {
   library: () => `
     <section class="section-head"><h2>All stories</h2><p>Pick a story. Every one has a dyslexia-friendly version.</p></section>
     ${shelf('main')}
+    <section class="section-head"><h2>Seasonal Stories</h2></section>
+    ${shelf('seasonal')}
     <section class="section-head"><h2>Faith Stories</h2></section>
     ${shelf('faith')}
     ${comingSoon()}`,
