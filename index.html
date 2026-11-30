@@ -773,7 +773,10 @@ function card(s){
     <div class="info"><h3>${esc(s.title)}</h3>${s.subtitle?`<p class="subtitle">${esc(s.subtitle)}</p>`:''}<div class="meta">${tags}</div>${s.ready?'':'<span class="soon">Coming soon</span>'}</div>`;
   return s.ready ? `<a class="book" href="#story-${s.id}">${inner}</a>` : `<div class="book">${inner}</div>`;
 }
-function shelf(name){ return `<div class="shelf">${STORIES.filter(s=>s.shelf===name && s.ready).map(card).join('')}</div>`; }
+/* Christmas first on every shelf for December (Tania, 1 Dec 2026). Change or empty this list after Christmas. */
+const SHOW_FIRST=["pickle","bramble-2","hyrax","wrens","ivy"];
+const firstRank=s=>{const i=SHOW_FIRST.indexOf(s.id); return i<0?99:i;};
+function shelf(name){ return `<div class="shelf">${STORIES.filter(s=>s.shelf===name && s.ready).sort((a,b)=>firstRank(a)-firstRank(b)).map(card).join('')}</div>`; }
 /* Unfinished stories: one quiet line at the bottom, not boxes on the shelf. 22 Nov 2026. */
 function comingSoon(){
   const t = STORIES.filter(s=>!s.ready && s.shelf!=='none').map(s=>esc(s.title));
@@ -789,12 +792,12 @@ const PAGES = {
       <p>You won’t find ages on these stories, and that’s on purpose. Every child is ready for different stories at different times, and every child should feel proud of the book they love.</p>
       <p>Read the words, watch and listen as I read aloud, or switch between the two whenever you need. Every way of enjoying a story counts.</p>
     </section>
-    <section class="section-head"><h2>New on the shelf</h2><p>Short stories, chapter books, and the Nina's Tasty Trip series in order.</p></section>
-    ${shelf('main')}
     <section class="section-head"><h2>Seasonal Stories</h2><p>Cosy stories for Christmas and the changing seasons.</p></section>
     ${shelf('seasonal')}
     <section class="section-head"><h2>Faith Stories</h2><p>Gentle stories with a Bible verse or Christian message.</p></section>
     ${shelf('faith')}
+    <section class="section-head"><h2>New on the shelf</h2><p>Short stories, chapter books, and the Nina's Tasty Trip series in order.</p></section>
+    ${shelf('main')}
     <section class="promise" aria-label="How the stories work">
       <div><h3>Dyslexia-friendly, always</h3><p>One button switches any story to a clearer font, wider spacing and a calm cream page.</p></div>
       <div><h3>Read aloud</h3><p>Listen to Tania read the stories on the <a href="https://www.youtube.com/@TansleyTales" target="_blank" rel="noopener">Tansley Tales YouTube channel</a>.</p></div>
@@ -802,12 +805,12 @@ const PAGES = {
     </section>
     ${comingSoon()}`,
   library: () => `
-    <section class="section-head"><h2>All stories</h2><p>Pick a story. Every one has a dyslexia-friendly version.</p></section>
-    ${shelf('main')}
     <section class="section-head"><h2>Seasonal Stories</h2></section>
     ${shelf('seasonal')}
     <section class="section-head"><h2>Faith Stories</h2></section>
     ${shelf('faith')}
+    <section class="section-head"><h2>All stories</h2><p>Pick a story. Every one has a dyslexia-friendly version.</p></section>
+    ${shelf('main')}
     ${comingSoon()}`,
   about: () => `
     <section class="section-head"><h2>About Tansley Tales</h2></section>
