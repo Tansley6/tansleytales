@@ -49,7 +49,17 @@ const SHELVES = [
    intro: ['One button gives any story bigger words, wider spacing and a calm cream page. You can also watch and listen as I read aloud, or switch between the two whenever you need.',
            'You won’t find ages on these stories, and that’s on purpose. Every child is ready for different stories at different times, and every child should feel proud of the book they love.',
            'Every story is free, and there are no sign-ups.'],
-   pick: s => s.id !== 'knights-long'}
+   pick: s => s.id !== 'knights-long'},
+  {slug: 'free-read-aloud-stories-for-schools', link: 'Stories for teachers', h1: 'Free read-aloud stories for the classroom',
+   title: 'Free Read-Aloud Stories for the Classroom | Tansley Tales',
+   desc: 'Free read-aloud stories for teachers, homeschoolers and libraries, sorted by how long they take. Read them on the board or play the video. No sign-ups.',
+   intro: ['I’m a teacher too, so I know how it goes. Sometimes you have five minutes before the bell, and sometimes you have a whole wet afternoon. These stories are sorted by how long they take to read.',
+           'Put one up on the board and read it together, or play the video and let me read it to your class. One button gives bigger words, wider spacing and a calm cream page for children who need it.',
+           'Every story is free, with all its pictures. There are no sign-ups.'],
+   note: ['World Read Aloud Day is Wednesday 3 February 2027', 'Pick a story below, gather everyone together and read it out loud. You can also add your class to the national count on the <a href="https://nalibali.org/wrad/" target="_blank" rel="noopener">Nal’ibali World Read Aloud Day page</a>.'],
+   groups: [['About five minutes', s => s.minutes <= 5], ['Six to ten minutes', s => s.minutes > 5 && s.minutes <= 10], ['A longer story, or one to share over a few days', s => s.minutes > 10]],
+   talk: ['Three questions that work with any story', ['Which part would you like to hear again?', 'How do you think they felt, and how could you tell?', 'What would you have done?']],
+   pick: s => !isChristmas(s)}
 ];
 
 /* square pictures sit in the middle of a wide cream image, so they get a square frame that hides only the empty cream sides */
@@ -65,6 +75,7 @@ nav.more a{color:var(--ink)}   /* the menu's pale link colour was hiding these o
 nav.more .book{padding:0;border-radius:14px}
 nav.more li a{padding:8px 0;border-radius:0;text-decoration:underline;text-underline-offset:3px}
 .shelf-links a{display:inline-block;padding:6px 0}
+h2.length{margin:34px 0 14px}
 .book .say{margin:0;font-size:1rem;line-height:1.6}
 </style>`;
 
@@ -163,7 +174,10 @@ ${header}
     <h1>${esc(x.h1)}</h1>
   </div>
   <div class="prose">${x.intro.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-  <div class="shelf">${list.map(s => card(s, true, 'h2')).join('\n')}</div>
+  ${x.note ? `<div class="prose"><h2>${esc(x.note[0])}</h2><p>${x.note[1]}</p></div>` : ''}
+  ${x.groups ? x.groups.map(([name, test]) => `<h2 class="length">${esc(name)}</h2>\n  <div class="shelf">${list.filter(test).map(s => card(s, true, 'h3')).join('\n')}</div>`).join('\n  ')
+    : `<div class="shelf">${list.map(s => card(s, true, 'h2')).join('\n')}</div>`}
+  ${x.talk ? `<div class="prose"><h2>${esc(x.talk[0])}</h2><ul>${x.talk[1].map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>` : ''}
 </article>
 </main>
 
